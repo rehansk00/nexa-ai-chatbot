@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>User Login History</title>
+  <style>
+    body { font-family: Arial, Helvetica, sans-serif; background: #f5f7fb; margin: 0; padding: 24px; }
+    h1 { margin: 0 0 16px; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+    a.btn { display: inline-block; padding: 8px 12px; background: #4361ee; color: #fff; text-decoration: none; border-radius: 6px; }
+    table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,.05); }
+    th, td { padding: 10px 12px; border-bottom: 1px solid #e9eef6; text-align: left; font-size: 14px; }
+    th { background: #f0f4ff; }
+    tbody tr:hover { background: #fafbff; }
+    .muted { color: #7b8cae; }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <h1>User Login/Logout History</h1>
+    <div>
+      <a href="/main" class="btn">Home</a>
+      <a href="/admin/login-stats" class="btn" style="background:#228be6">Daily login stats</a>
+      <a href="/logout" class="btn" style="background:#e03131">Logout</a>
+    </div>
+  </div>
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Login Time (UTC)</th>
+        <th>Logout Time (UTC)</th>
+        <th>Session (s)</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in history %}
+      <tr>
+        <td>{{ row['id'] }}</td>
+        <td>{{ row['name'] }}</td>
+        <td>{{ row['email'] }}</td>
+        <td class="muted">{{ row['login_time'] }}</td>
+        <td class="muted">{{ row['logout_time'] or '-' }}</td>
+        <td>{{ row['session_duration_seconds'] if row['session_duration_seconds'] is not none else '-' }}</td>
+      </tr>
+      {% else %}
+      <tr>
+        <td colspan="6" class="muted">No history yet.</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</body>
+</html>
+
+
