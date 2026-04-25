@@ -1,6 +1,7 @@
 # Nexa AI Chatbot 🤖
 
 ## 📌 Description
+update API key according to the expiring time limit 
 Nexa AI Chatbot is a web-based chatbot application that allows users to interact in real-time and receive intelligent responses. The application is designed with a user-friendly interface and supports conversation history management.
 
 ## 🚀 Features
